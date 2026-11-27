@@ -166,6 +166,7 @@ async fn main(){
                 player.dir = 1;
                 player.score = 0;
                 player.vx.clear();
+                player.etap = 0;
                 player.vy.clear();
                 fpx = rng.range(1..14) * 50;
                 fpy = rng.range(1..10) * 50;
