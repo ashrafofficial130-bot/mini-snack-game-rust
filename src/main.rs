@@ -127,7 +127,7 @@ async fn main(){
         player.player_move( &delta);
         if !gameover{
             draw_rectangle((fpx) as f32, (fpy) as f32, 50.0, 50.0, BLUE);
-            draw_rectangle((player.x) as f32, (player.y) as f32, 50.0, 50.0, RED);
+            draw_rectangle((player.x) as f32, (player.y) as f32, 50.0, 50.0, WHITE);
             
             
             
