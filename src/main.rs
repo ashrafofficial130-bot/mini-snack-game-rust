@@ -1,5 +1,5 @@
 use macroquad:: prelude::*;
-use smallrand::{Rng, StdRng};
+use smallrand:: StdRng;
 
 
 
@@ -165,6 +165,8 @@ async fn main(){
                 player.y = 0;
                 player.dir = 1;
                 player.score = 0;
+                player.vx.clear();
+                player.vy.clear();
                 fpx = rng.range(1..14) * 50;
                 fpy = rng.range(1..10) * 50;
                 
