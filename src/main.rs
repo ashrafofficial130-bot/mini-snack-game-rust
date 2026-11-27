@@ -55,18 +55,32 @@ impl Player {
         
         if self.timer >= 0.15{
             if self.dir == 1{
+                self.vx.push(self.x);
+                self.vy.push(self.y);
+                self.etap += 1;
                 self.x += 50;
             }
             if self.dir == 2{
-                self.x -= 50
+                self.vx.push(self.x);
+                self.vy.push(self.y);
+                self.etap += 1;
+                self.x -= 50;
             }
             if self.dir == 3{
-                self.y -= 50
+                self.vy.push(self.y);
+                self.vx.push(self.x);
+                self.etap += 1;
+                self.y -= 50;
             }
             if self.dir == 4{
-                self.y += 50
+                self.vy.push(self.y);
+                self.vx.push(self.x);
+                self.etap += 1;
+                self.y += 50;
             }
-            self.etap += 1;
+            println!(" etape : {} // ", self.etap);
+            
+            
             self.can_turn = true;
             
             self.timer = 0.0;
@@ -114,12 +128,12 @@ async fn main(){
         if !gameover{
             draw_rectangle((fpx) as f32, (fpy) as f32, 50.0, 50.0, BLUE);
             draw_rectangle((player.x) as f32, (player.y) as f32, 50.0, 50.0, RED);
-             if player.timer > 0.15{
-            player.vx.push(player.x);
-            player.vy.push(player.y);
+            
+            
             
         }
-        if player.score > 0{
+        
+        if player.score > 1 && !gameover{
             for n in 1..player.score{
                 let usi = (player.etap - n) as usize;
                 draw_rectangle(player.vx[usi] as f32, player.vy[usi] as f32, 50.0, 50.0, RED);
@@ -129,7 +143,7 @@ async fn main(){
             }
 
         }
-        }
+        
         draw_text(player.score.to_string(), 50.0, 50.0, 50.0, WHITE);
         if (fpx) as i64 == player.x && (fpy) as i64 == player.y{
             player.score += 1;
